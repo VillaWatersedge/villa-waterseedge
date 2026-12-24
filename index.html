@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Waterseedge | Activities</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f0;color:#252923;font-family:Georgia,serif}
+header{text-align:center;padding:35px 20px 25px}
+.logo{width:min(100%,900px);height:auto;display:block;margin:auto}
+.eyebrow{font:11px Arial;letter-spacing:5px;color:#a88b60;margin:25px 0 12px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:normal;margin:0}
+.intro{font:14px/1.7 Arial;color:#777;max-width:500px;margin:15px auto}
+main{max-width:1000px;margin:25px auto;padding:0 20px}
+.heading{text-align:center;margin:35px 0}
+.heading p{font:11px Arial;letter-spacing:4px;color:#a88b60}
+.heading h2{font-size:32px;font-weight:normal;margin:10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{padding:15px 4px;background:transparent;border:1px solid #dedbd2;color:#666;cursor:pointer;font:12px Arial}
+.day.active,.day:hover{background:#405747;color:white;border-color:#405747}
+.panel{background:#fffefa;border:1px solid #e8e4db;padding:35px;margin-top:22px;min-height:240px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e4db;padding-bottom:20px}
+.panelhead h2{font-size:28px;font-weight:normal;margin:0}
+.panelhead span{font:11px Arial;color:#888}
+.activity{display:grid;grid-template-columns:100px 1fr;gap:15px;padding:23px 0;border-bottom:1px solid #eee}
+.time{font: bold 13px Arial;color:#536b58}
+.activity h3{font-size:20px;font-weight:normal;margin:0 0 7px}
+.activity p{font:13px/1.6 Arial;color:#777;margin:0}
+.empty{text-align:center;padding:45px 10px;font:13px/1.7 Arial;color:#888}
+.empty strong{display:block;font:22px Georgia;color:#536b58;margin-bottom:8px}
+footer{text-align:center;padding:45px 15px;color:#888;font:10px Arial;letter-spacing:3px}
+@media(max-width:650px){
+.days{grid-template-columns:repeat(4,1fr)}
+.panel{padding:20px}
+.panelhead{align-items:flex-start;gap:10px}
+.activity{grid-template-columns:75px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" alt="Villa Waterseedge logo"
+src="data:image/webp;base64,PASTE_LOGO_DATA_HERE">
+<p class="eyebrow">MARSASKALA · MALTA</p>
+<h1>Weekly Activities</h1>
+<p class="intro">Discover everything happening at Villa Waterseedge. Select a day to explore our weekly programme.</p>
+</header>
+
+<main>
+<div class="heading">
+<p>YOUR STAY, YOUR EXPERIENCE</p>
+<h2>The Weekly Calendar</h2>
+</div>
+
+<nav class="days" id="days"></nav>
+
+<section class="panel">
+<div class="panelhead">
+<h2 id="dayTitle">Monday</h2>
+<span id="count"></span>
+</div>
+<div id="activities"></div>
+</section>
+</main>
+
+<footer>VILLA WATERSEEDGE · MARSASKALA</footer>
+
+<script>
+
+/* =====================================
+   EDIT YOUR ACTIVITIES BELOW
+   =====================================
+
+   Add activities under each day.
+
+   time: "09:00"
+   title: "Morning Yoga"
+   description: "Enjoy a relaxing morning."
+
+   Copy an activity to add another.
+   Delete an activity to remove it.
+
+===================================== */
+
+const weeklyActivities = {
+
+Monday: [
+  // {time:"09:00", title:"Morning Yoga", description:"Relax and enjoy the morning."},
+],
+
+Tuesday: [
+  // {time:"14:00", title:"Poolside Games", description:"Join us by the pool."},
+],
+
+Wednesday: [],
+
+Thursday: [],
+
+Friday: [],
+
+Saturday: [],
+
+Sunday: []
+
+};
+
+/* =====================================
+   WEBSITE DISPLAY - NO NEED TO EDIT
+   ===================================== */
+
+const dayNames = Object.keys(weeklyActivities);
+let selectedDay = "Monday";
+
+function showDay(day) {
+  selectedDay = day;
+
+  const nav = document.getElementById("days");
+  nav.innerHTML = "";
+
+  dayNames.forEach(name => {
+    const button = document.createElement("button");
+    button.className = "day" + (name === day ? " active" : "");
+    button.textContent = name;
+    button.onclick = () => showDay(name);
+    button.setAttribute("aria-pressed", name === day);
+    nav.appendChild(button);
+  });
+
+  document.getElementById("dayTitle").textContent = day;
+
+  const activities = [...weeklyActivities[day]].sort(
+    (a,b) => (a.time || "").localeCompare(b.time || "")
+  );
+
+  document.getElementById("count").textContent =
+    activities.length + (activities.length === 1 ? " ACTIVITY" : " ACTIVITIES");
+
+  const container = document.getElementById("activities");
+  container.innerHTML = "";
+
+  if (activities.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+
+    const title = document.createElement("strong");
+    title.textContent = "A little room in the day";
+
+    const message = document.createElement("span");
+    message.textContent = "No activities have been scheduled for this day yet.";
+
+    empty.append(title,message);
+    container.appendChild(empty);
+    return;
+  }
+
+  activities.forEach(activity => {
+    const item = document.createElement("article");
+    item.className = "activity";
+
+    const time = document.createElement("div");
+    time.className = "time";
+    time.textContent = activity.time || "";
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = activity.title || "Activity";
+    details.appendChild(title);
+
+    if (activity.description) {
+      const description = document.createElement("p");
+      description.textContent = activity.description;
+      details.appendChild(description);
+    }
+
+    item.append(time,details);
+    container.appendChild(item);
+  });
+}
+
+showDay("Monday");
+
+</script>
+</body>
+</html>
